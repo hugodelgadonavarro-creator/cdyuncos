@@ -3,1644 +3,446 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>C.D. Yuncos · Club Deportivo Yuncos</title>
-  <meta name="description" content="Club Deportivo Yuncos — Preferente Castilla-La Mancha. Copa del Rey 2025-26. Fútbol con historia." />
+  <title>Bar New Paraíso · Bar en Yuncos, Toledo · Bocadillos y Paella</title>
+  <meta name="description" content="Bar New Paraíso en Yuncos, Toledo. Bocadillos enormes, paella casera y raciones generosas. ★ 4,4 en Google. Comer aquí, para llevar o a domicilio. Llama: 925 52 51 02." />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Bar New Paraíso · Yuncos, Toledo" />
+  <meta property="og:description" content="Bocadillos tremendos. Tanto en sabor como en tamaño. ★ 4,4 sobre 335 reseñas. Llama al 925 52 51 02." />
+  <meta property="og:type" content="restaurant" />
+  <meta property="og:locale" content="es_ES" />
+  <!-- og:image: reemplaza con foto real del bar, 1200×630px recomendado -->
+  <!-- <meta property="og:image" content="og-image.jpg" /> -->
+
+  <!-- Fuentes Google Fonts con font-display:swap -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <style>
-    /* ── RESET & BASE ─────────────────────────────────────────── */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --navy:   #0A1F5C;
-      --navy2:  #071549;
-      --lime:   #C9D94A;
-      --lime2:  #b8ca35;
-      --white:  #F5F6FA;
-      --gray:   #8A8FA8;
-      --gray2:  #BFC4D6;
-      --dark:   #060E2B;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: 'Inter', sans-serif;
-      background: var(--dark);
-      color: var(--white);
-      overflow-x: hidden;
-    }
-
-    h1, h2, h3, h4 {
-      font-family: 'Barlow Condensed', sans-serif;
-      text-transform: uppercase;
-      letter-spacing: .03em;
-    }
-
-    a { color: inherit; text-decoration: none; }
-
-    img { display: block; max-width: 100%; }
-
-    /* ── SCROLL ANIMATIONS ────────────────────────────────────── */
-    .reveal {
-      opacity: 0;
-      transform: translateY(28px);
-      transition: opacity .65s ease, transform .65s ease;
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: none;
-    }
-    .reveal-delay-1 { transition-delay: .1s; }
-    .reveal-delay-2 { transition-delay: .2s; }
-    .reveal-delay-3 { transition-delay: .3s; }
-    .reveal-delay-4 { transition-delay: .4s; }
-
-    /* ── NAV ──────────────────────────────────────────────────── */
-    .nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 2rem;
-      height: 64px;
-      background: transparent;
-      transition: background .35s ease, box-shadow .35s ease;
-    }
-    .nav.scrolled {
-      background: rgba(6, 14, 43, .96);
-      backdrop-filter: blur(8px);
-      box-shadow: 0 2px 24px rgba(0,0,0,.4);
-    }
-
-    .nav__brand {
-      display: flex;
-      align-items: center;
-      gap: .75rem;
-    }
-    .nav__shield {
-      width: 38px;
-      height: 44px;
-    }
-    .nav__name {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-weight: 800;
-      font-size: 1.25rem;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-    }
-    .nav__name span { color: var(--lime); }
-
-    .nav__links {
-      display: flex;
-      gap: 2rem;
-      list-style: none;
-    }
-    .nav__links a {
-      font-size: .78rem;
-      font-weight: 600;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      color: var(--gray2);
-      transition: color .2s;
-    }
-    .nav__links a:hover { color: var(--lime); }
-
-    .nav__cta {
-      background: var(--lime);
-      color: var(--navy2) !important;
-      padding: .45rem 1.2rem;
-      border-radius: 3px;
-      font-weight: 700 !important;
-      color: var(--navy) !important;
-      transition: background .2s !important;
-    }
-    .nav__cta:hover { background: var(--lime2) !important; }
-
-    .nav__hamburger {
-      display: none;
-      flex-direction: column;
-      gap: 5px;
-      cursor: pointer;
-      padding: 4px;
-    }
-    .nav__hamburger span {
-      display: block;
-      width: 24px;
-      height: 2px;
-      background: var(--white);
-      transition: all .3s;
-    }
-
-    /* mobile nav */
-    @media (max-width: 768px) {
-      .nav__links { display: none; }
-      .nav__hamburger { display: flex; }
-    }
-
-    /* ── HERO ─────────────────────────────────────────────────── */
-    .hero {
-      position: relative;
-      height: 100svh;
-      min-height: 600px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      overflow: hidden;
-    }
-
-    .hero__bg {
-      position: absolute;
-      inset: 0;
-      background:
-        url('https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=1800&q=80') center/cover no-repeat;
-      transform: scale(1.06);
-      transition: transform 8s ease-out;
-    }
-    .hero__bg.loaded { transform: scale(1); }
-
-    .hero__overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        165deg,
-        rgba(10,31,92,.88) 0%,
-        rgba(6,14,43,.72) 55%,
-        rgba(10,31,92,.90) 100%
-      );
-    }
-
-    /* diagonal stripe accent */
-    .hero__stripe {
-      position: absolute;
-      inset: 0;
-      background: repeating-linear-gradient(
-        -55deg,
-        transparent,
-        transparent 60px,
-        rgba(201,217,74,.03) 60px,
-        rgba(201,217,74,.03) 62px
-      );
-    }
-
-    .hero__content {
-      position: relative;
-      z-index: 2;
-      max-width: 800px;
-      padding: 0 1.5rem;
-    }
-
-    .hero__badge {
-      display: inline-flex;
-      align-items: center;
-      gap: .5rem;
-      background: rgba(201,217,74,.15);
-      border: 1px solid rgba(201,217,74,.35);
-      border-radius: 2px;
-      padding: .35rem .9rem;
-      font-size: .7rem;
-      font-weight: 600;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-      color: var(--lime);
-      margin-bottom: 1.5rem;
-    }
-    .hero__badge::before {
-      content: '';
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      background: var(--lime);
-    }
-
-    .hero__shield-wrap {
-      width: 120px;
-      height: 120px;
-      margin: 0 auto 1.5rem;
-      filter: drop-shadow(0 8px 32px rgba(201,217,74,.3));
-    }
-
-    .hero__title {
-      font-size: clamp(3.5rem, 10vw, 7rem);
-      font-weight: 900;
-      line-height: .92;
-      color: #fff;
-      text-shadow: 0 4px 40px rgba(0,0,0,.5);
-    }
-    .hero__title em {
-      font-style: normal;
-      color: var(--lime);
-    }
-
-    .hero__claim {
-      margin-top: 1.2rem;
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: clamp(1.1rem, 3vw, 1.5rem);
-      font-weight: 600;
-      letter-spacing: .18em;
-      text-transform: uppercase;
-      color: var(--gray2);
-    }
-
-    .hero__divider {
-      width: 48px;
-      height: 3px;
-      background: var(--lime);
-      margin: 1.5rem auto;
-    }
-
-    .hero__subtitle {
-      font-size: clamp(.9rem, 2vw, 1.05rem);
-      color: var(--gray2);
-      line-height: 1.6;
-      max-width: 520px;
-      margin: 0 auto;
-    }
-
-    .hero__ctas {
-      margin-top: 2.5rem;
-      display: flex;
-      gap: 1rem;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: .5rem;
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 1rem;
-      font-weight: 700;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      padding: .8rem 2rem;
-      border-radius: 3px;
-      border: none;
-      cursor: pointer;
-      transition: all .22s;
-    }
-    .btn--primary {
-      background: var(--lime);
-      color: var(--navy2);
-    }
-    .btn--primary:hover {
-      background: var(--lime2);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(201,217,74,.35);
-    }
-    .btn--outline {
-      background: transparent;
-      color: #fff;
-      border: 2px solid rgba(255,255,255,.35);
-    }
-    .btn--outline:hover {
-      border-color: var(--lime);
-      color: var(--lime);
-      transform: translateY(-2px);
-    }
-
-    .hero__scroll {
-      position: absolute;
-      bottom: 2rem;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 2;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: .5rem;
-      color: var(--gray);
-      font-size: .65rem;
-      letter-spacing: .15em;
-      text-transform: uppercase;
-    }
-    .hero__scroll-line {
-      width: 1px;
-      height: 40px;
-      background: linear-gradient(to bottom, var(--lime), transparent);
-      animation: scrollPulse 1.8s ease-in-out infinite;
-    }
-    @keyframes scrollPulse {
-      0%, 100% { opacity: .3; transform: scaleY(1); }
-      50% { opacity: 1; transform: scaleY(1.1); }
-    }
-
-    /* ── SECTION COMMONS ──────────────────────────────────────── */
-    section { padding: 5rem 0; }
-
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-    }
-
-    .section-label {
-      display: inline-flex;
-      align-items: center;
-      gap: .6rem;
-      font-size: .68rem;
-      font-weight: 600;
-      letter-spacing: .18em;
-      text-transform: uppercase;
-      color: var(--lime);
-      margin-bottom: .75rem;
-    }
-    .section-label::before {
-      content: '';
-      display: block;
-      width: 24px;
-      height: 2px;
-      background: var(--lime);
-    }
-
-    .section-title {
-      font-size: clamp(2.2rem, 5vw, 3.4rem);
-      font-weight: 900;
-      line-height: 1;
-      color: #fff;
-    }
-
-    .section-title em {
-      font-style: normal;
-      color: var(--lime);
-    }
-
-    /* ── RESULTADOS ───────────────────────────────────────────── */
-    #resultados { background: var(--navy2); }
-
-    .results-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 1px;
-      background: rgba(255,255,255,.06);
-      border: 1px solid rgba(255,255,255,.06);
-      margin-top: 3rem;
-    }
-
-    .result-card {
-      background: var(--navy2);
-      padding: 1.75rem 1.5rem;
-      transition: background .2s;
-      position: relative;
-      overflow: hidden;
-    }
-    .result-card:hover { background: rgba(10,31,92,.8); }
-
-    .result-card--featured {
-      border-top: 3px solid var(--lime);
-    }
-    .result-card--featured::after {
-      content: 'Copa del Rey';
-      position: absolute;
-      top: 1rem; right: 1rem;
-      font-size: .6rem;
-      font-weight: 700;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      background: var(--lime);
-      color: var(--navy2);
-      padding: .2rem .55rem;
-      border-radius: 2px;
-    }
-
-    .result-card__comp {
-      font-size: .65rem;
-      font-weight: 600;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-      color: var(--gray);
-      margin-bottom: .6rem;
-    }
-
-    .result-card__teams {
-      display: flex;
-      align-items: center;
-      gap .75rem;
-      margin-bottom: .75rem;
-    }
-
-    .result-card__team {
-      flex: 1;
-    }
-    .result-card__team-name {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 1.1rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: .04em;
-    }
-    .result-card__team--local .result-card__team-name { color: var(--lime); }
-
-    .result-card__score {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 2.4rem;
-      font-weight: 900;
-      color: #fff;
-      letter-spacing: .05em;
-      text-align: center;
-      min-width: 80px;
-    }
-
-    .result-card__meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .result-card__date {
-      font-size: .72rem;
-      color: var(--gray);
-    }
-    .result-card__venue {
-      font-size: .68rem;
-      color: var(--gray);
-    }
-
-    /* ── PLANTILLA ────────────────────────────────────────────── */
-    #plantilla { background: var(--dark); }
-
-    .squad-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-      gap: 1.5rem;
-      margin-top: 3rem;
-    }
-
-    .squad-card {
-      background: var(--navy2);
-      border: 1px solid rgba(255,255,255,.05);
-      overflow: hidden;
-      transition: transform .2s, box-shadow .2s;
-      cursor: default;
-    }
-    .squad-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 16px 40px rgba(0,0,0,.4);
-    }
-    .squad-card:hover .squad-card__img { filter: none; }
-
-    .squad-card__img-wrap {
-      aspect-ratio: 3/4;
-      background: linear-gradient(165deg, var(--navy) 0%, #0d2a7a 100%);
-      overflow: hidden;
-      position: relative;
-    }
-
-    .squad-card__dorsal {
-      position: absolute;
-      top: .6rem; left: .6rem;
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 2.2rem;
-      font-weight: 900;
-      color: rgba(201,217,74,.18);
-      line-height: 1;
-    }
-
-    /* SVG silhouette placeholder */
-    .squad-card__img-wrap svg {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .squad-card__info {
-      padding: .8rem 1rem;
-    }
-    .squad-card__name {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 1rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: .04em;
-      color: #fff;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .squad-card__pos {
-      font-size: .68rem;
-      font-weight: 500;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      color: var(--lime);
-      margin-top: .2rem;
-    }
-
-    /* ── EQUIPOS ──────────────────────────────────────────────── */
-    #equipos { background: var(--navy); }
-
-    .teams-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 1.5rem;
-      margin-top: 3rem;
-    }
-
-    .team-card {
-      border: 1px solid rgba(201,217,74,.15);
-      padding: 2rem 1.75rem;
-      position: relative;
-      overflow: hidden;
-      transition: border-color .2s;
-    }
-    .team-card:hover { border-color: var(--lime); }
-    .team-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0;
-      width: 3px;
-      height: 100%;
-      background: var(--lime);
-    }
-
-    .team-card__icon {
-      font-size: 2.2rem;
-      margin-bottom: 1rem;
-    }
-    .team-card__name {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 1.4rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: .04em;
-      color: #fff;
-    }
-    .team-card__liga {
-      font-size: .72rem;
-      font-weight: 500;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      color: var(--lime);
-      margin-top: .25rem;
-    }
-    .team-card__desc {
-      font-size: .85rem;
-      color: var(--gray2);
-      line-height: 1.55;
-      margin-top: .9rem;
-    }
-
-    /* ── NOTICIAS/GALERÍA ────────────────────────────────────── */
-    #noticias { background: var(--dark); }
-
-    .news-grid {
-      display: grid;
-      grid-template-columns: 2fr 1fr;
-      grid-template-rows: auto auto;
-      gap: 1.5rem;
-      margin-top: 3rem;
-    }
-
-    .news-card {
-      position: relative;
-      overflow: hidden;
-      background: var(--navy2);
-      border: 1px solid rgba(255,255,255,.05);
-    }
-    .news-card--featured {
-      grid-row: 1 / 3;
-    }
-
-    .news-card__img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform .4s;
-    }
-    .news-card:hover .news-card__img { transform: scale(1.04); }
-
-    .news-card__img-wrap {
-      overflow: hidden;
-    }
-    .news-card--featured .news-card__img-wrap { height: 420px; }
-    .news-card:not(.news-card--featured) .news-card__img-wrap { height: 180px; }
-
-    .news-card__body {
-      padding: 1.25rem 1.5rem 1.5rem;
-    }
-    .news-card__tag {
-      display: inline-block;
-      font-size: .62rem;
-      font-weight: 700;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-      color: var(--lime);
-      margin-bottom: .5rem;
-    }
-    .news-card__title {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 1.3rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: .02em;
-      color: #fff;
-      line-height: 1.1;
-    }
-    .news-card--featured .news-card__title { font-size: 1.7rem; }
-    .news-card__date {
-      font-size: .68rem;
-      color: var(--gray);
-      margin-top: .5rem;
-    }
-
-    /* gallery strip */
-    .gallery-strip {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1rem;
-      margin-top: 1.5rem;
-    }
-    .gallery-item {
-      aspect-ratio: 1;
-      overflow: hidden;
-      background: var(--navy2);
-      position: relative;
-      cursor: pointer;
-    }
-    .gallery-item img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform .4s;
-      filter: saturate(.7);
-    }
-    .gallery-item:hover img {
-      transform: scale(1.08);
-      filter: saturate(1);
-    }
-    .gallery-item__overlay {
-      position: absolute;
-      inset: 0;
-      background: rgba(10,31,92,.35);
-      transition: background .3s;
-    }
-    .gallery-item:hover .gallery-item__overlay {
-      background: rgba(10,31,92,.1);
-    }
-
-    /* ── CLUB / HISTORIA ──────────────────────────────────────── */
-    #club { background: var(--navy); }
-
-    .club-layout {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
-      align-items: center;
-      margin-top: 3rem;
-    }
-
-    .club-text p {
-      font-size: .95rem;
-      color: var(--gray2);
-      line-height: 1.75;
-      margin-top: 1.25rem;
-    }
-
-    .club-values {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-      margin-top: 2rem;
-    }
-
-    .club-value {
-      border-left: 2px solid var(--lime);
-      padding-left: .9rem;
-    }
-    .club-value__label {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 1rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: .06em;
-      color: #fff;
-    }
-    .club-value__desc {
-      font-size: .75rem;
-      color: var(--gray);
-      margin-top: .15rem;
-    }
-
-    .club-visual {
-      display: flex;
-      flex-direction: column;
-      gap: 1.5rem;
-    }
-
-    .stat-row {
-      display: flex;
-      gap: 1.5rem;
-    }
-
-    .stat-box {
-      flex: 1;
-      background: rgba(0,0,0,.25);
-      border: 1px solid rgba(255,255,255,.07);
-      padding: 1.5rem;
-      text-align: center;
-    }
-    .stat-box__num {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 3rem;
-      font-weight: 900;
-      color: var(--lime);
-      line-height: 1;
-    }
-    .stat-box__label {
-      font-size: .7rem;
-      font-weight: 500;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      color: var(--gray);
-      margin-top: .35rem;
-    }
-
-    .copa-banner {
-      background: linear-gradient(135deg, rgba(201,217,74,.12) 0%, rgba(201,217,74,.04) 100%);
-      border: 1px solid rgba(201,217,74,.25);
-      padding: 1.5rem;
-      display: flex;
-      align-items: center;
-      gap: 1.25rem;
-    }
-    .copa-banner__icon {
-      font-size: 2.5rem;
-      flex-shrink: 0;
-    }
-    .copa-banner__title {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 1.2rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: .04em;
-      color: var(--lime);
-    }
-    .copa-banner__text {
-      font-size: .8rem;
-      color: var(--gray2);
-      margin-top: .2rem;
-      line-height: 1.5;
-    }
-
-    /* ── CONTACTO/SOCIOS ──────────────────────────────────────── */
-    #contacto { background: var(--dark); }
-
-    .contact-layout {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
-      margin-top: 3rem;
-    }
-
-    .contact-info__title {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 1.5rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: .04em;
-      color: #fff;
-      margin-bottom: 1.5rem;
-    }
-
-    .contact-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 1rem;
-      margin-bottom: 1.25rem;
-    }
-    .contact-item__icon {
-      width: 36px;
-      height: 36px;
-      background: rgba(201,217,74,.1);
-      border: 1px solid rgba(201,217,74,.2);
-      border-radius: 3px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1rem;
-      flex-shrink: 0;
-    }
-    .contact-item__label {
-      font-size: .68rem;
-      font-weight: 600;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      color: var(--lime);
-    }
-    .contact-item__value {
-      font-size: .88rem;
-      color: var(--gray2);
-      line-height: 1.5;
-      margin-top: .15rem;
-    }
-
-    .social-links {
-      display: flex;
-      gap: .75rem;
-      margin-top: 2rem;
-    }
-    .social-link {
-      width: 44px;
-      height: 44px;
-      border: 1px solid rgba(255,255,255,.12);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.1rem;
-      border-radius: 3px;
-      transition: all .2s;
-    }
-    .social-link:hover {
-      border-color: var(--lime);
-      background: rgba(201,217,74,.1);
-      color: var(--lime);
-    }
-
-    /* form */
-    .contact-form {
-      background: var(--navy2);
-      border: 1px solid rgba(255,255,255,.06);
-      padding: 2rem;
-    }
-
-    .form-title {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 1.4rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: .04em;
-      color: #fff;
-      margin-bottom: 1.5rem;
-    }
-
-    .form-group {
-      margin-bottom: 1rem;
-    }
-    .form-group label {
-      display: block;
-      font-size: .68rem;
-      font-weight: 600;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      color: var(--gray);
-      margin-bottom: .4rem;
-    }
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
-      width: 100%;
-      background: rgba(0,0,0,.3);
-      border: 1px solid rgba(255,255,255,.1);
-      border-radius: 2px;
-      padding: .7rem 1rem;
-      color: #fff;
-      font-family: 'Inter', sans-serif;
-      font-size: .88rem;
-      transition: border-color .2s;
-      outline: none;
-    }
-    .form-group input:focus,
-    .form-group select:focus,
-    .form-group textarea:focus {
-      border-color: var(--lime);
-    }
-    .form-group select option { background: var(--navy2); }
-    .form-group textarea { resize: vertical; min-height: 90px; }
-
-    /* ── FOOTER ───────────────────────────────────────────────── */
-    .footer {
-      background: var(--navy2);
-      border-top: 1px solid rgba(255,255,255,.06);
-      padding: 3rem 0 1.5rem;
-    }
-
-    .footer__top {
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr;
-      gap: 3rem;
-      margin-bottom: 2.5rem;
-    }
-
-    .footer__brand-name {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 1.5rem;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: .06em;
-      color: #fff;
-      margin: .75rem 0 .5rem;
-    }
-    .footer__brand-name span { color: var(--lime); }
-    .footer__tagline {
-      font-size: .82rem;
-      color: var(--gray);
-      line-height: 1.55;
-    }
-
-    .footer__col-title {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: .85rem;
-      font-weight: 700;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-      color: var(--lime);
-      margin-bottom: 1rem;
-    }
-
-    .footer__links {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: .55rem;
-    }
-    .footer__links a {
-      font-size: .83rem;
-      color: var(--gray);
-      transition: color .2s;
-    }
-    .footer__links a:hover { color: #fff; }
-
-    .footer__bottom {
-      border-top: 1px solid rgba(255,255,255,.06);
-      padding-top: 1.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .footer__copy {
-      font-size: .72rem;
-      color: var(--gray);
-    }
-    .footer__copy span { color: var(--lime); }
-
-    /* ── RESPONSIVE ───────────────────────────────────────────── */
-    @media (max-width: 1024px) {
-      .news-grid {
-        grid-template-columns: 1fr;
-      }
-      .news-card--featured {
-        grid-row: auto;
-      }
-      .news-card--featured .news-card__img-wrap { height: 300px; }
-      .club-layout { grid-template-columns: 1fr; gap: 2.5rem; }
-      .contact-layout { grid-template-columns: 1fr; gap: 2.5rem; }
-      .footer__top { grid-template-columns: 1fr 1fr; }
-    }
-
-    @media (max-width: 640px) {
-      .squad-grid { grid-template-columns: repeat(3, 1fr); gap: 1rem; }
-      .gallery-strip { grid-template-columns: repeat(2, 1fr); }
-      .stat-row { flex-direction: column; }
-      .footer__top { grid-template-columns: 1fr; gap: 2rem; }
-      .footer__bottom { flex-direction: column; gap: .5rem; text-align: center; }
-      .club-values { grid-template-columns: 1fr; }
-    }
-
-    /* ── SVG SHIELD ───────────────────────────────────────────── */
-    .shield-svg {
-      width: 100%;
-      height: 100%;
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=Caveat:wght@500;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- JSON-LD Restaurant Schema — SEO local crítico -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BarOrPub",
+    "name": "Bar New Paraíso",
+    "description": "Bar-cafetería en Yuncos con bocadillos enormes, paella casera y raciones generosas a precios bajos.",
+    "telephone": "+34925525102",
+    "priceRange": "€€",
+    "servesCuisine": ["Española", "Tapas"],
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "C/ Juan Francisco Higuera Payo, Nº 7",
+      "addressLocality": "Yuncos",
+      "addressRegion": "Toledo",
+      "postalCode": "45210",
+      "addressCountry": "ES"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 40.0747,
+      "longitude": -3.8731
+    },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Monday",    "opens": "09:00", "closes": "24:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Wednesday", "opens": "09:00", "closes": "24:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Thursday",  "opens": "09:00", "closes": "24:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Friday",    "opens": "09:00", "closes": "24:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday",  "opens": "10:00", "closes": "24:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday",    "opens": "10:00", "closes": "24:00" }
+    ],
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.4",
+      "bestRating": "5",
+      "reviewCount": "335"
+    },
+    "sameAs": [
+      "https://www.instagram.com/bar.cafeteria_new.paraiso"
+    ]
+  }
+  </script>
 </head>
 <body>
 
-<!-- ── NAV ────────────────────────────────────────────────────── -->
-<nav class="nav" id="mainNav">
-  <div class="nav__brand">
-    <svg class="nav__shield" viewBox="0 0 38 44" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M19 2L3 8v16c0 10 7 17 16 20 9-3 16-10 16-20V8L19 2z" fill="#0A1F5C" stroke="#C9D94A" stroke-width="1.5"/>
-      <ellipse cx="19" cy="20" rx="11" ry="13" fill="#C9D94A"/>
-      <text x="19" y="17" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="4.5" fill="#0A1F5C" letter-spacing=".5">C.D.</text>
-      <text x="19" y="23" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="900" font-size="5" fill="#0A1F5C" letter-spacing=".3">YUNCOS</text>
-      <path d="M11 27 Q19 31 27 27" stroke="#0A1F5C" stroke-width="1" fill="none"/>
-    </svg>
-    <span class="nav__name">C.D. <span>Yuncos</span></span>
-  </div>
-  <ul class="nav__links">
-    <li><a href="#resultados">Resultados</a></li>
-    <li><a href="#plantilla">Plantilla</a></li>
-    <li><a href="#noticias">Noticias</a></li>
-    <li><a href="#club">Club</a></li>
-    <li><a href="#contacto" class="nav__cta">Hazte Socio</a></li>
-  </ul>
-  <div class="nav__hamburger" id="hamburger">
-    <span></span><span></span><span></span>
-  </div>
-</nav>
+  <!-- Saltar al contenido principal (accesibilidad teclado) -->
+  <a class="skip-link" href="#main-content">Saltar al contenido</a>
 
-<!-- ── HERO ───────────────────────────────────────────────────── -->
-<section class="hero" id="inicio">
-  <div class="hero__bg" id="heroBg"></div>
-  <div class="hero__overlay"></div>
-  <div class="hero__stripe"></div>
-
-  <div class="hero__content">
-    <div class="hero__badge">Copa del Rey 2025–26</div>
-
-    <div class="hero__shield-wrap">
-      <svg viewBox="0 0 120 140" class="shield-svg" xmlns="http://www.w3.org/2000/svg">
-        <!-- shadow -->
-        <ellipse cx="60" cy="136" rx="38" ry="5" fill="rgba(0,0,0,.3)"/>
-        <!-- shield body -->
-        <path d="M60 6L10 24v50c0 32 22 52 50 62 28-10 50-30 50-62V24L60 6z" fill="#0A1F5C"/>
-        <!-- outer border -->
-        <path d="M60 6L10 24v50c0 32 22 52 50 62 28-10 50-30 50-62V24L60 6z" fill="none" stroke="#C9D94A" stroke-width="3"/>
-        <!-- inner stripe accent (vertical rayas) -->
-        <path d="M60 6L10 24v50c0 32 22 52 50 62 28-10 50-30 50-62V24L60 6z" fill="url(#stripes)" opacity=".3"/>
-        <!-- yellow oval -->
-        <ellipse cx="60" cy="72" rx="36" ry="42" fill="#C9D94A"/>
-        <!-- inner oval border -->
-        <ellipse cx="60" cy="72" rx="36" ry="42" fill="none" stroke="#0A1F5C" stroke-width="1.5"/>
-        <!-- club text -->
-        <text x="60" y="58" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="13" fill="#0A1F5C" letter-spacing="1">C.D.</text>
-        <!-- large name -->
-        <text x="60" y="76" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="900" font-size="15" fill="#0A1F5C" letter-spacing=".5">YUNCOS</text>
-        <!-- bottom arc decoration -->
-        <path d="M30 92 Q60 108 90 92" stroke="#0A1F5C" stroke-width="2" fill="none"/>
-        <!-- top stars -->
-        <text x="60" y="48" text-anchor="middle" font-size="7" fill="#0A1F5C">⚽</text>
-        <defs>
-          <pattern id="stripes" x="0" y="0" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-55)">
-            <rect width="6" height="12" fill="rgba(201,217,74,1)"/>
-          </pattern>
-        </defs>
-      </svg>
-    </div>
-
-    <h1 class="hero__title">C.D.<br><em>Yuncos</em></h1>
-    <p class="hero__claim">Historia en Copa del Rey</p>
-    <div class="hero__divider"></div>
-    <p class="hero__subtitle">
-      El Club Deportivo Yuncos, de Preferente de Castilla-La Mancha,
-      escribió una página histórica al medirse al Rayo Vallecano en la Copa del Rey 2025–26.
-    </p>
-    <div class="hero__ctas">
-      <a href="#contacto" class="btn btn--primary">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-        Hazte Socio
-      </a>
-      <a href="#resultados" class="btn btn--outline">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M10 15l5-3-5-3v6z" fill="currentColor" stroke="none"/></svg>
-        Ver resultados
+  <!-- ─────────────────────────────────────────
+       HEADER FIJO
+  ───────────────────────────────────────── -->
+  <header class="site-header" role="banner">
+    <a href="#hero" class="header-logo" aria-label="Bar New Paraíso, inicio">
+      <span class="logo-new">NEW</span>
+      <span class="logo-paraiso">PARAÍSO</span>
+    </a>
+    <div class="header-right">
+      <span class="status-badge" id="status-badge" aria-live="polite">
+        <span class="status-dot" id="status-dot"></span>
+        <span id="status-text">…</span>
+      </span>
+      <a href="tel:925525102" class="btn btn-header" aria-label="Llamar al bar: 925 52 51 02">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Llamar
       </a>
     </div>
-  </div>
+  </header>
 
-  <div class="hero__scroll">
-    <div class="hero__scroll-line"></div>
-    <span>Scroll</span>
-  </div>
-</section>
+  <main id="main-content">
 
-<!-- ── RESULTADOS ──────────────────────────────────────────────── -->
-<section id="resultados">
-  <div class="container">
-    <span class="section-label reveal">Temporada 2025–26</span>
-    <h2 class="section-title reveal">Últimos <em>Resultados</em></h2>
+    <!-- ─────────────────────────────────────────
+         HERO
+    ───────────────────────────────────────── -->
+    <section class="hero" id="hero" aria-labelledby="hero-quote">
+      <div class="hero-inner">
+        <div class="hero-content">
+          <p class="hero-pre">Reseña real · ★★★★★</p>
+          <h1 id="hero-quote" class="hero-quote">
+            <span class="quote-mark open">"</span>Bocadillos<br>tremendos.<span class="quote-mark close">"</span>
+          </h1>
+          <p class="hero-attribution">Tanto en sabor como en tamaño.<br><em>— David R., reseña en Google</em></p>
 
-    <div class="results-grid">
-
-      <div class="result-card result-card--featured reveal reveal-delay-1">
-        <div class="result-card__comp">Copa del Rey · 1ª Ronda</div>
-        <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:.75rem;">
-          <div class="result-card__team result-card__team--local">
-            <div class="result-card__team-name">C.D. Yuncos</div>
+          <div class="hero-meta" aria-label="Información del bar">
+            <span class="hero-name">Bar New Paraíso</span>
+            <span class="hero-sep" aria-hidden="true">·</span>
+            <span class="hero-location">Yuncos, Toledo</span>
+            <span class="hero-sep" aria-hidden="true">·</span>
+            <span class="hero-stars" aria-label="4 punto 4 estrellas sobre 335 reseñas">★ 4,4 <small>(335 reseñas)</small></span>
           </div>
-          <div class="result-card__score">1 – 4</div>
-          <div class="result-card__team" style="text-align:right">
-            <div class="result-card__team-name">Rayo Vallecano</div>
-          </div>
-        </div>
-        <div class="result-card__meta">
-          <span class="result-card__date">📅 Octubre 2025</span>
-          <span class="result-card__venue">🏟 Complejo Villa de Yuncos</span>
-        </div>
-      </div>
 
-      <div class="result-card reveal reveal-delay-2">
-        <div class="result-card__comp">Preferente CLM · Jornada 8</div>
-        <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:.75rem;">
-          <div class="result-card__team result-card__team--local">
-            <div class="result-card__team-name">C.D. Yuncos</div>
-          </div>
-          <div class="result-card__score">2 – 1</div>
-          <div class="result-card__team" style="text-align:right">
-            <div class="result-card__team-name">CD Quintanar</div>
-          </div>
-        </div>
-        <div class="result-card__meta">
-          <span class="result-card__date">📅 16 Nov 2025</span>
-          <span class="result-card__venue">🏟 Local</span>
-        </div>
-      </div>
+          <div class="hero-status-inline" id="hero-status-inline" aria-live="polite"></div>
 
-      <div class="result-card reveal reveal-delay-3">
-        <div class="result-card__comp">Preferente CLM · Jornada 7</div>
-        <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:.75rem;">
-          <div class="result-card__team result-card__team--local">
-            <div class="result-card__team-name">Villarubia CF</div>
-          </div>
-          <div class="result-card__score">0 – 0</div>
-          <div class="result-card__team" style="text-align:right">
-            <div class="result-card__team-name">C.D. Yuncos</div>
-          </div>
-        </div>
-        <div class="result-card__meta">
-          <span class="result-card__date">📅 9 Nov 2025</span>
-          <span class="result-card__venue">🏟 Visitante</span>
-        </div>
-      </div>
-
-      <div class="result-card reveal reveal-delay-4">
-        <div class="result-card__comp">Preferente CLM · Jornada 6</div>
-        <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:.75rem;">
-          <div class="result-card__team result-card__team--local">
-            <div class="result-card__team-name">C.D. Yuncos</div>
-          </div>
-          <div class="result-card__score">3 – 0</div>
-          <div class="result-card__team" style="text-align:right">
-            <div class="result-card__team-name">CD Mora</div>
-          </div>
-        </div>
-        <div class="result-card__meta">
-          <span class="result-card__date">📅 2 Nov 2025</span>
-          <span class="result-card__venue">🏟 Local</span>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ── PLANTILLA ───────────────────────────────────────────────── -->
-<section id="plantilla">
-  <div class="container">
-    <span class="section-label reveal">Temporada 2025–26</span>
-    <h2 class="section-title reveal">Nuestra <em>Plantilla</em></h2>
-
-    <div class="squad-grid" id="squadGrid">
-      <!-- Generated by JS below -->
-    </div>
-  </div>
-</section>
-
-<!-- ── EQUIPOS ─────────────────────────────────────────────────── -->
-<section id="equipos">
-  <div class="container">
-    <span class="section-label reveal">Fútbol base & secciones</span>
-    <h2 class="section-title reveal">Nuestros <em>Equipos</em></h2>
-
-    <div class="teams-grid">
-      <div class="team-card reveal reveal-delay-1">
-        <div class="team-card__icon">🔵</div>
-        <div class="team-card__name">Primer Equipo</div>
-        <div class="team-card__liga">Preferente Castilla-La Mancha</div>
-        <p class="team-card__desc">El buque insignia del club. Participante histórico en la Copa del Rey 2025–26 frente al Rayo Vallecano de LaLiga.</p>
-      </div>
-      <div class="team-card reveal reveal-delay-2">
-        <div class="team-card__icon">⚽</div>
-        <div class="team-card__name">Juvenil A</div>
-        <div class="team-card__liga">División de Honor Juvenil CLM</div>
-        <p class="team-card__desc">La cantera más prometedora del club. Formando a los futuros jugadores del primer equipo con metodología y constancia.</p>
-      </div>
-      <div class="team-card reveal reveal-delay-3">
-        <div class="team-card__icon">🌟</div>
-        <div class="team-card__name">Juvenil B</div>
-        <div class="team-card__liga">Liga Comarcal Juvenil</div>
-        <p class="team-card__desc">Segundo escalón de la cantera. Un segundo grupo juvenil que amplía las oportunidades de los jóvenes talentos de Yuncos.</p>
-      </div>
-      <div class="team-card reveal reveal-delay-4">
-        <div class="team-card__icon">👩‍⚽</div>
-        <div class="team-card__name">Femenino</div>
-        <div class="team-card__liga">Liga Femenina CLM</div>
-        <p class="team-card__desc">La sección femenina, en crecimiento constante, lleva el azul y amarillo del Yuncos a todos los rincones de la región.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── NOTICIAS/GALERÍA ────────────────────────────────────────── -->
-<section id="noticias">
-  <div class="container">
-    <span class="section-label reveal">Noticias & Galería</span>
-    <h2 class="section-title reveal"><em>Highlights</em> del Club</h2>
-
-    <div class="news-grid" style="margin-top:3rem;">
-
-      <div class="news-card news-card--featured reveal">
-        <div class="news-card__img-wrap">
-          <img
-            src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=800&q=80"
-            alt="CD Yuncos vs Rayo Vallecano Copa del Rey"
-            class="news-card__img"
-            loading="lazy"
-          />
-        </div>
-        <div class="news-card__body">
-          <span class="news-card__tag">Copa del Rey · Reportaje</span>
-          <h3 class="news-card__title">El día que Yuncos recibió al Rayo Vallecano</h3>
-          <p class="news-card__date">Octubre 2025 — Copa del Rey 2025–26, 1ª Ronda</p>
-        </div>
-      </div>
-
-      <div class="news-card reveal reveal-delay-1">
-        <div class="news-card__img-wrap">
-          <img
-            src="https://images.unsplash.com/photo-1551958219-acbc608c6377?w=600&q=80"
-            alt="Afición CD Yuncos"
-            class="news-card__img"
-            loading="lazy"
-          />
-        </div>
-        <div class="news-card__body">
-          <span class="news-card__tag">Club</span>
-          <h3 class="news-card__title">Una afición que hizo historia junto al equipo</h3>
-          <p class="news-card__date">Octubre 2025</p>
-        </div>
-      </div>
-
-      <div class="news-card reveal reveal-delay-2">
-        <div class="news-card__img-wrap">
-          <img
-            src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=600&q=80"
-            alt="Preferente CLM"
-            class="news-card__img"
-            loading="lazy"
-          />
-        </div>
-        <div class="news-card__body">
-          <span class="news-card__tag">Liga</span>
-          <h3 class="news-card__title">Líderes en Preferente: la mejor racha de la temporada</h3>
-          <p class="news-card__date">Noviembre 2025</p>
-        </div>
-      </div>
-
-    </div>
-
-    <!-- Galería strip -->
-    <div class="gallery-strip" style="margin-top:1.5rem;">
-      <div class="gallery-item reveal reveal-delay-1">
-        <img src="https://images.unsplash.com/photo-1489944440615-453fc2b6a9a9?w=400&q=75" alt="Galería 1" loading="lazy" />
-        <div class="gallery-item__overlay"></div>
-      </div>
-      <div class="gallery-item reveal reveal-delay-2">
-        <img src="https://images.unsplash.com/photo-1543326727-cf6c39e8f84c?w=400&q=75" alt="Galería 2" loading="lazy" />
-        <div class="gallery-item__overlay"></div>
-      </div>
-      <div class="gallery-item reveal reveal-delay-3">
-        <img src="https://images.unsplash.com/photo-1553778263-73a83bab9b0c?w=400&q=75" alt="Galería 3" loading="lazy" />
-        <div class="gallery-item__overlay"></div>
-      </div>
-      <div class="gallery-item reveal reveal-delay-4">
-        <img src="https://images.unsplash.com/photo-1606925797300-0b35e9d1794e?w=400&q=75" alt="Galería 4" loading="lazy" />
-        <div class="gallery-item__overlay"></div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- ── CLUB / HISTORIA ─────────────────────────────────────────── -->
-<section id="club">
-  <div class="container">
-    <div class="club-layout">
-
-      <div class="club-text">
-        <span class="section-label reveal">Quiénes somos</span>
-        <h2 class="section-title reveal">El <em>Club</em></h2>
-        <p class="reveal">
-          El Club Deportivo Yuncos nació con el sueño de representar a la localidad toledana
-          de Yuncos en los campos de toda Castilla-La Mancha. Décadas de trabajo, cantera y
-          pasión han convertido al equipo en referencia de la Preferente regional.
-        </p>
-        <p class="reveal">
-          En la Copa del Rey 2025–26, el club alcanzó la 1ª Ronda oficial frente al
-          Rayo Vallecano, equipo de LaLiga, ante miles de aficionados que llenaron el
-          Complejo Villa de Yuncos. Una gesta que quedará para siempre en la historia del club.
-        </p>
-
-        <div class="club-values reveal" style="margin-top:2rem;">
-          <div class="club-value">
-            <div class="club-value__label">Compromiso</div>
-            <div class="club-value__desc">Jugadores que lo dan todo en cada partido</div>
-          </div>
-          <div class="club-value">
-            <div class="club-value__label">Cantera</div>
-            <div class="club-value__desc">Formando talentos desde la base</div>
-          </div>
-          <div class="club-value">
-            <div class="club-value__label">Comunidad</div>
-            <div class="club-value__desc">Un club de y para Yuncos</div>
-          </div>
-          <div class="club-value">
-            <div class="club-value__label">Historia</div>
-            <div class="club-value__desc">Copa del Rey 2025–26</div>
+          <div class="hero-cta-group">
+            <a href="tel:925525102" class="btn btn-primary btn-large" aria-label="Llamar al 925 52 51 02 para pedir o reservar">
+              Pedir · Llamar
+            </a>
+            <a href="#horario" class="btn btn-secondary btn-large">
+              Cómo llegar
+            </a>
           </div>
         </div>
       </div>
+      <a class="hero-scroll-hint" href="#pizarra" aria-label="Ver la carta">
+        <span aria-hidden="true">↓</span>
+      </a>
+    </section>
 
-      <div class="club-visual reveal">
-        <div class="stat-row">
-          <div class="stat-box">
-            <div class="stat-box__num">1ª</div>
-            <div class="stat-box__label">Ronda Copa del Rey</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-box__num">+4</div>
-            <div class="stat-box__label">Equipos en el club</div>
-          </div>
+    <!-- ─────────────────────────────────────────
+         LA PIZARRA — PLATOS ESTRELLA
+    ───────────────────────────────────────── -->
+    <section class="pizarra" id="pizarra" aria-labelledby="pizarra-titulo">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 id="pizarra-titulo" class="section-title-display">LO QUE TE<br class="mobile-br"> VAS A COMER</h2>
+          <p class="pizarra-subtitle">Enormes. Baratos. Bien hechos.</p>
         </div>
-        <div class="stat-row">
-          <div class="stat-box">
-            <div class="stat-box__num">25+</div>
-            <div class="stat-box__label">Jugadores en plantilla</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-box__num">CLM</div>
-            <div class="stat-box__label">Preferente regional</div>
-          </div>
-        </div>
-        <div class="copa-banner">
-          <div class="copa-banner__icon">🏆</div>
-          <div>
-            <div class="copa-banner__title">Copa del Rey 2025–26</div>
-            <div class="copa-banner__text">
-              C.D. Yuncos 1 – 4 Rayo Vallecano<br>
-              Un hito histórico para el fútbol toledano
+
+        <div class="pizarra-grid">
+
+          <!-- Plato 1: Bocadillo de pollo -->
+          <article class="dish-card reveal" aria-label="Bocadillo de pollo a la plancha">
+            <div class="dish-photo">
+              <!-- FOTO: bocadillo de pollo a la plancha — sustituye este div por:
+                   <img src="bocadillo-pollo.jpg" alt="Bocadillo de pollo a la plancha" loading="lazy" /> -->
+              <div class="photo-placeholder" role="img" aria-label="Foto de bocadillo de pollo a la plancha">
+                <span class="placeholder-icon" aria-hidden="true">🥖</span>
+                <span class="placeholder-text">Foto próximamente</span>
+              </div>
+            </div>
+            <div class="dish-info">
+              <h3 class="dish-name">Bocadillo de pollo<br>a la plancha</h3>
+              <p class="dish-desc">El clásico. Bien grande, bien hecho, con la plancha justa.</p>
+              <span class="dish-tag">★ Producto estrella</span>
+            </div>
+          </article>
+
+          <!-- Plato 2: Bocadillo de tortilla -->
+          <article class="dish-card reveal" aria-label="Bocadillo de tortilla francesa con beicon y queso">
+            <div class="dish-photo">
+              <!-- FOTO: bocadillo de tortilla francesa con beicon y queso -->
+              <div class="photo-placeholder" role="img" aria-label="Foto de bocadillo de tortilla con beicon y queso">
+                <span class="placeholder-icon" aria-hidden="true">🥚</span>
+                <span class="placeholder-text">Foto próximamente</span>
+              </div>
+            </div>
+            <div class="dish-info">
+              <h3 class="dish-name">Bocadillo de tortilla<br>con beicon y queso</h3>
+              <p class="dish-desc">Tortilla francesa, beicon, queso fundido. Sin complicaciones.</p>
+              <span class="dish-tag caveat-tag">recién hecho</span>
+            </div>
+          </article>
+
+          <!-- Plato 3: Paella -->
+          <article class="dish-card reveal" aria-label="Paella">
+            <div class="dish-photo">
+              <!-- FOTO: paella del Bar New Paraíso -->
+              <div class="photo-placeholder" role="img" aria-label="Foto de la paella del bar">
+                <span class="placeholder-icon" aria-hidden="true">🥘</span>
+                <span class="placeholder-text">Foto próximamente</span>
+              </div>
+            </div>
+            <div class="dish-info">
+              <h3 class="dish-name">Paella</h3>
+              <p class="dish-desc">La fama del bar. Ración generosa, arroz en su punto. Llama para reservar.</p>
+              <span class="dish-tag">★ Producto estrella</span>
+            </div>
+          </article>
+
+          <!-- Plato 4: Raciones y tapas -->
+          <article class="dish-card reveal" aria-label="Raciones y tapas del día">
+            <div class="dish-photo">
+              <!-- FOTO: raciones o tapas del bar -->
+              <div class="photo-placeholder" role="img" aria-label="Foto de raciones del bar">
+                <span class="placeholder-icon" aria-hidden="true">🍽️</span>
+                <span class="placeholder-text">Foto próximamente</span>
+              </div>
+            </div>
+            <div class="dish-info">
+              <h3 class="dish-name">Raciones y tapas<br>del día</h3>
+              <p class="dish-desc">Generosas. Precio razonable. Aperitivos de lujo al pedir la bebida.</p>
+              <span class="dish-tag caveat-tag">aperitivo incluido</span>
+            </div>
+          </article>
+
+          <!-- Plato 5: Papas fritas -->
+          <article class="dish-card reveal" aria-label="Papas fritas y baguettes">
+            <div class="dish-photo">
+              <!-- FOTO: papas fritas o baguette del bar -->
+              <div class="photo-placeholder" role="img" aria-label="Foto de papas fritas y baguette">
+                <span class="placeholder-icon" aria-hidden="true">🍟</span>
+                <span class="placeholder-text">Foto próximamente</span>
+              </div>
+            </div>
+            <div class="dish-info">
+              <h3 class="dish-name">Papas fritas<br>y baguettes</h3>
+              <p class="dish-desc">Para acompañar o de plato. Con la cerveza bien fría, no hay fallo.</p>
+            </div>
+          </article>
+
+          <!-- Tarjeta de precio / CTA -->
+          <div class="dish-card dish-card--precio reveal" aria-label="Precio medio y llamada a la acción">
+            <div class="precio-inner">
+              <p class="precio-label">Precio medio</p>
+              <p class="precio-valor caveat-tag" aria-label="Entre 10 y 20 euros por persona">10 – 20€</p>
+              <p class="precio-desc">por persona</p>
+              <a href="tel:925525102" class="btn btn-primary" aria-label="Llamar al bar para pedir">
+                Pedir ahora
+              </a>
             </div>
           </div>
+
         </div>
       </div>
+    </section>
 
-    </div>
-  </div>
-</section>
-
-<!-- ── CONTACTO/SOCIOS ─────────────────────────────────────────── -->
-<section id="contacto">
-  <div class="container">
-    <span class="section-label reveal">Únete</span>
-    <h2 class="section-title reveal">Hazte <em>Socio</em></h2>
-
-    <div class="contact-layout">
-
-      <div class="contact-info">
-        <h3 class="contact-info__title">Información del Club</h3>
-
-        <div class="contact-item reveal">
-          <div class="contact-item__icon">📍</div>
-          <div>
-            <div class="contact-item__label">Estadio</div>
-            <div class="contact-item__value">Complejo Villa de Yuncos<br>C/ Bélgica 6, Yuncos (Toledo)</div>
-          </div>
+    <!-- ─────────────────────────────────────────
+         RESEÑAS
+    ───────────────────────────────────────── -->
+    <section class="resenas" id="resenas" aria-labelledby="resenas-titulo">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="resenas-overline">Lo dicen los que ya han comido aquí</p>
+          <h2 id="resenas-titulo" class="resenas-rating" aria-label="4 punto 4 estrellas sobre 335 reseñas en Google">
+            ★ 4,4 <span>sobre 335 reseñas en Google</span>
+          </h2>
         </div>
 
-        <div class="contact-item reveal reveal-delay-1">
-          <div class="contact-item__icon">⏰</div>
-          <div>
-            <div class="contact-item__label">Partidos en casa</div>
-            <div class="contact-item__value">Domingos · Temporada 2025–26<br>Consulta el calendario en redes sociales</div>
-          </div>
-        </div>
+        <div class="resenas-grid">
+          <blockquote class="resena-card reveal">
+            <p class="resena-texto">"Un lugar donde poder disfrutar de una cerveza bien fresca, los aperitivos de lujo."</p>
+            <footer class="resena-autor">
+              <span class="resena-estrellas" aria-label="5 estrellas">★★★★★</span>
+              <cite>Reseña en Google</cite>
+            </footer>
+          </blockquote>
 
-        <div class="contact-item reveal reveal-delay-2">
-          <div class="contact-item__icon">📧</div>
-          <div>
-            <div class="contact-item__label">Contacto</div>
-            <div class="contact-item__value">info@cdyuncos.es</div>
-          </div>
-        </div>
+          <blockquote class="resena-card reveal">
+            <p class="resena-texto">"Buen trato y muy buenas raciones. Precio razonable para todo lo que nos pusieron."</p>
+            <footer class="resena-autor">
+              <span class="resena-estrellas" aria-label="5 estrellas">★★★★★</span>
+              <cite>Reseña en Google</cite>
+            </footer>
+          </blockquote>
 
-        <div class="social-links reveal reveal-delay-3">
-          <!-- Facebook -->
-          <a href="#" class="social-link" aria-label="Facebook">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-          </a>
-          <!-- Instagram -->
-          <a href="#" class="social-link" aria-label="Instagram">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
-          </a>
-          <!-- Twitter/X -->
-          <a href="#" class="social-link" aria-label="Twitter">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-          </a>
-          <!-- YouTube -->
-          <a href="#" class="social-link" aria-label="YouTube">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon fill="#0A1F5C" points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg>
-          </a>
+          <blockquote class="resena-card reveal">
+            <p class="resena-texto">"Bar de barrio donde te preparan unos bocadillos tremendos. Tanto en sabor como en tamaño."</p>
+            <footer class="resena-autor">
+              <span class="resena-estrellas" aria-label="5 estrellas">★★★★★</span>
+              <cite>— David R., Google</cite>
+            </footer>
+          </blockquote>
+
+          <blockquote class="resena-card reveal">
+            <p class="resena-texto">"Bocadillos deliciosos, enormes, baratos y bien hechos."</p>
+            <footer class="resena-autor">
+              <span class="resena-estrellas" aria-label="5 estrellas">★★★★★</span>
+              <cite>Reseña en Google</cite>
+            </footer>
+          </blockquote>
         </div>
       </div>
+    </section>
 
-      <div class="contact-form reveal reveal-delay-1">
-        <h3 class="form-title">Quiero ser Socio</h3>
-        <form onsubmit="handleForm(event)">
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
-            <div class="form-group">
-              <label for="nombre">Nombre</label>
-              <input type="text" id="nombre" placeholder="Tu nombre" required />
+    <!-- ─────────────────────────────────────────
+         HORARIO + UBICACIÓN
+    ───────────────────────────────────────── -->
+    <section class="horario-ubicacion" id="horario" aria-labelledby="horario-titulo">
+      <div class="container">
+        <div class="horario-ubicacion-grid">
+
+          <!-- Horario -->
+          <div class="horario-bloque reveal">
+            <h2 id="horario-titulo" class="section-title-display">HORARIO</h2>
+            <table class="horario-tabla" aria-label="Horario semanal de apertura">
+              <tbody id="horario-tabla-body">
+                <tr data-day="1">
+                  <th scope="row">Lunes</th>
+                  <td>9:00 – 00:00</td>
+                  <td class="dia-estado" aria-hidden="true"></td>
+                </tr>
+                <tr data-day="2" class="dia-cerrado">
+                  <th scope="row">Martes</th>
+                  <td><span class="cerrado-label">CERRADO</span></td>
+                  <td class="dia-estado" aria-hidden="true"></td>
+                </tr>
+                <tr data-day="3">
+                  <th scope="row">Miércoles</th>
+                  <td>9:00 – 00:00</td>
+                  <td class="dia-estado" aria-hidden="true"></td>
+                </tr>
+                <tr data-day="4">
+                  <th scope="row">Jueves</th>
+                  <td>9:00 – 00:00</td>
+                  <td class="dia-estado" aria-hidden="true"></td>
+                </tr>
+                <tr data-day="5">
+                  <th scope="row">Viernes</th>
+                  <td>9:00 – 00:00</td>
+                  <td class="dia-estado" aria-hidden="true"></td>
+                </tr>
+                <tr data-day="6" data-day-also="0">
+                  <th scope="row">Sáb · Dom · Festivos</th>
+                  <td>10:00 – 00:00</td>
+                  <td class="dia-estado" aria-hidden="true"></td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="horario-nota">El horario puede variar en festivos locales.<br>Llama para confirmar: <a href="tel:925525102">925 52 51 02</a></p>
+          </div>
+
+          <!-- Mapa y dirección -->
+          <div class="ubicacion-bloque reveal">
+            <h2 class="section-title-display">DÓNDE<br>ESTAMOS</h2>
+            <address class="ubicacion-direccion">
+              C/ Juan Francisco Higuera Payo, Nº 7<br>
+              45210 Yuncos, Toledo
+            </address>
+            <div class="mapa-wrapper">
+              <iframe
+                class="mapa-embed"
+                title="Ubicación de Bar New Paraíso en Google Maps"
+                src="https://www.google.com/maps?q=C%2F+Juan+Francisco+Higuera+Payo%2C+7%2C+45210+Yuncos%2C+Toledo%2C+Spain&output=embed&hl=es"
+                width="100%"
+                height="280"
+                style="border:0;"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
             </div>
-            <div class="form-group">
-              <label for="apellidos">Apellidos</label>
-              <input type="text" id="apellidos" placeholder="Tus apellidos" required />
-            </div>
+            <a
+              href="https://maps.google.com/?q=C%2F+Juan+Francisco+Higuera+Payo%2C+7%2C+45210+Yuncos%2C+Toledo"
+              class="btn btn-secondary btn-block"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Abrir en Google Maps (nueva pestaña)"
+            >
+              Abrir en Google Maps
+            </a>
           </div>
-          <div class="form-group">
-            <label for="email">Correo electrónico</label>
-            <input type="email" id="email" placeholder="tu@email.com" required />
-          </div>
-          <div class="form-group">
-            <label for="telefono">Teléfono</label>
-            <input type="tel" id="telefono" placeholder="+34 600 000 000" />
-          </div>
-          <div class="form-group">
-            <label for="tipo">Tipo de socio</label>
-            <select id="tipo">
-              <option value="">Selecciona una opción</option>
-              <option value="adulto">Adulto</option>
-              <option value="juvenil">Juvenil (hasta 18 años)</option>
-              <option value="familia">Carnet familiar</option>
-              <option value="pena">Peña o grupo</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="mensaje">Mensaje (opcional)</label>
-            <textarea id="mensaje" placeholder="¿Algo que quieras contarnos?"></textarea>
-          </div>
-          <button type="submit" class="btn btn--primary" style="width:100%;justify-content:center;">
-            Enviar solicitud
-          </button>
-        </form>
-        <div id="formSuccess" style="display:none;margin-top:1rem;padding:1rem;border:1px solid rgba(201,217,74,.3);background:rgba(201,217,74,.07);border-radius:3px;">
-          <p style="color:var(--lime);font-size:.88rem;font-weight:600;">✓ Solicitud enviada. Te contactaremos pronto.</p>
+
         </div>
       </div>
+    </section>
 
-    </div>
-  </div>
-</section>
+    <!-- ─────────────────────────────────────────
+         CÓMO PEDIR
+    ───────────────────────────────────────── -->
+    <section class="como-pedir" id="pedir" aria-labelledby="pedir-titulo">
+      <div class="container">
+        <div class="pedir-inner reveal">
+          <h2 id="pedir-titulo" class="section-title-display">¿TIENES<br>HAMBRE?</h2>
+          <p class="pedir-desc">Llama y te lo preparamos.<br>Comer aquí · Para llevar · A domicilio.</p>
+          <a href="tel:925525102" class="btn btn-primary btn-xl" aria-label="Llamar al 925 52 51 02">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            925 52 51 02
+          </a>
+          <p class="pedir-nota">Sin apps. Sin esperas. Solo una llamada.</p>
+        </div>
+      </div>
+    </section>
 
-<!-- ── FOOTER ──────────────────────────────────────────────────── -->
-<footer class="footer">
-  <div class="container">
-    <div class="footer__top">
-      <div>
-        <svg width="44" height="50" viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
-          <path d="M60 6L10 24v50c0 32 22 52 50 62 28-10 50-30 50-62V24L60 6z" fill="#0A1F5C" stroke="#C9D94A" stroke-width="3"/>
-          <ellipse cx="60" cy="72" rx="36" ry="42" fill="#C9D94A"/>
-          <text x="60" y="60" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="13" fill="#0A1F5C" letter-spacing="1">C.D.</text>
-          <text x="60" y="78" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="900" font-size="15" fill="#0A1F5C" letter-spacing=".5">YUNCOS</text>
-          <path d="M30 92 Q60 108 90 92" stroke="#0A1F5C" stroke-width="2" fill="none"/>
-        </svg>
-        <div class="footer__brand-name">C.D. <span>Yuncos</span></div>
-        <p class="footer__tagline">
-          Club Deportivo Yuncos · Preferente Castilla-La Mancha<br>
-          Copa del Rey 2025–26 · Yuncos, Toledo
-        </p>
+  </main>
+
+  <!-- ─────────────────────────────────────────
+       FOOTER
+  ───────────────────────────────────────── -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-grid">
+
+      <div class="footer-bloque">
+        <p class="footer-logo" aria-label="Bar New Paraíso">NEW PARAÍSO</p>
+        <address class="footer-address">
+          C/ Juan Francisco Higuera Payo, Nº 7<br>
+          45210 Yuncos, Toledo<br>
+          <a href="tel:925525102" class="footer-tel">925 52 51 02</a>
+        </address>
       </div>
 
-      <div>
-        <div class="footer__col-title">Secciones</div>
-        <ul class="footer__links">
-          <li><a href="#resultados">Resultados</a></li>
-          <li><a href="#plantilla">Plantilla</a></li>
-          <li><a href="#equipos">Equipos</a></li>
-          <li><a href="#noticias">Noticias</a></li>
-          <li><a href="#club">Historia del Club</a></li>
+      <div class="footer-bloque">
+        <p class="footer-horario-titulo">Horario</p>
+        <ul class="footer-horario-lista" aria-label="Resumen de horario">
+          <li><span>Lun, Mié – Vie</span><span>9:00 – 00:00</span></li>
+          <li class="cerrado-item"><span>Martes</span><span>Cerrado</span></li>
+          <li><span>Sáb · Dom · Festivos</span><span>10:00 – 00:00</span></li>
         </ul>
       </div>
 
-      <div>
-        <div class="footer__col-title">Contacto</div>
-        <ul class="footer__links">
-          <li><a href="#contacto">Hazte Socio</a></li>
-          <li><a href="#">Facebook</a></li>
-          <li><a href="#">Instagram</a></li>
-          <li><a href="#">Twitter / X</a></li>
-          <li><a href="mailto:info@cdyuncos.es">info@cdyuncos.es</a></li>
-        </ul>
+      <div class="footer-bloque footer-social-bloque">
+        <p class="footer-social-titulo">Síguenos</p>
+        <div class="footer-social-links">
+          <a
+            href="https://www.instagram.com/bar.cafeteria_new.paraiso"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-link"
+            aria-label="Instagram del bar (abre nueva pestaña)"
+          >
+            <!-- SVG Instagram -->
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            @bar.cafeteria_new.paraiso
+          </a>
+          <a
+            href="https://www.facebook.com/search/top?q=Bar%20Cafeter%C3%ADa%20New%20Para%C3%ADso"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-link"
+            aria-label="Facebook del bar (abre nueva pestaña)"
+          >
+            <!-- SVG Facebook -->
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            Bar Cafetería New Paraíso
+          </a>
+        </div>
       </div>
+
     </div>
-
-    <div class="footer__bottom">
-      <p class="footer__copy">
-        © 2025–26 <span>C.D. Yuncos</span> · Todos los derechos reservados · Yuncos, Toledo
-      </p>
-      <p class="footer__copy">
-        Complejo Villa de Yuncos · C/ Bélgica 6
-      </p>
+    <div class="footer-bottom">
+      <p>© 2025 Bar New Paraíso · Yuncos, Toledo</p>
     </div>
-  </div>
-</footer>
+  </footer>
 
-<!-- ── JS ──────────────────────────────────────────────────────── -->
-<script>
-  // ── NAV scroll ───────────────────────────────────────────────
-  const nav = document.getElementById('mainNav');
-  window.addEventListener('scroll', () => {
-    nav.classList.toggle('scrolled', window.scrollY > 60);
-  }, { passive: true });
-
-  // ── Hero background parallax slight
-  const heroBg = document.getElementById('heroBg');
-  setTimeout(() => heroBg.classList.add('loaded'), 100);
-
-  // ── Reveal on scroll ─────────────────────────────────────────
-  const reveals = document.querySelectorAll('.reveal');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.classList.add('visible');
-        observer.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.12 });
-  reveals.forEach(el => observer.observe(el));
-
-  // ── Squad data ───────────────────────────────────────────────
-  const squad = [
-    { dorsal: 1,  nombre: 'Álvaro M.',    pos: 'Portero' },
-    { dorsal: 13, nombre: 'Fran R.',      pos: 'Portero' },
-    { dorsal: 2,  nombre: 'Sergio G.',    pos: 'Defensa' },
-    { dorsal: 3,  nombre: 'Raúl P.',      pos: 'Defensa' },
-    { dorsal: 4,  nombre: 'Óscar T.',     pos: 'Defensa' },
-    { dorsal: 5,  nombre: 'Adrián L.',    pos: 'Defensa' },
-    { dorsal: 6,  nombre: 'Iván H.',      pos: 'Defensa' },
-    { dorsal: 7,  nombre: 'Carlos V.',    pos: 'Centrocampista' },
-    { dorsal: 8,  nombre: 'Javi M.',      pos: 'Centrocampista' },
-    { dorsal: 10, nombre: 'Rubén S.',     pos: 'Centrocampista' },
-    { dorsal: 14, nombre: 'Diego F.',     pos: 'Centrocampista' },
-    { dorsal: 16, nombre: 'Pablo C.',     pos: 'Centrocampista' },
-    { dorsal: 9,  nombre: 'Álex B.',      pos: 'Delantero' },
-    { dorsal: 11, nombre: 'Marcos A.',    pos: 'Delantero' },
-    { dorsal: 17, nombre: 'Jesús O.',     pos: 'Delantero' },
-    { dorsal: 19, nombre: 'Nacho R.',     pos: 'Delantero' },
-  ];
-
-  const posColor = {
-    'Portero':        '#e74c3c',
-    'Defensa':        '#3498db',
-    'Centrocampista': '#C9D94A',
-    'Delantero':      '#e67e22',
-  };
-
-  const grid = document.getElementById('squadGrid');
-  squad.forEach((p, i) => {
-    const delay = (i % 4) * 0.1;
-    const color = posColor[p.pos] || '#fff';
-    grid.innerHTML += `
-      <div class="squad-card reveal" style="transition-delay:${delay}s">
-        <div class="squad-card__img-wrap">
-          <span class="squad-card__dorsal">${p.dorsal}</span>
-          <svg viewBox="0 0 150 200" xmlns="http://www.w3.org/2000/svg">
-            <!-- body silhouette in kit colors -->
-            <rect width="150" height="200" fill="url(#kitGrad${i})"/>
-            <!-- head -->
-            <circle cx="75" cy="55" r="24" fill="#d4a88c"/>
-            <!-- hair -->
-            <ellipse cx="75" cy="38" rx="20" ry="12" fill="#3a2a1a" opacity=".7"/>
-            <!-- jersey (rayas azul/amarillo Yuncos) -->
-            <rect x="35" y="78" width="80" height="65" rx="8" fill="#0A1F5C"/>
-            <rect x="35" y="78" width="26" height="65" rx="0" fill="#C9D94A" opacity=".9"/>
-            <rect x="89" y="78" width="26" height="65" rx="0" fill="#C9D94A" opacity=".9"/>
-            <!-- dorsal -->
-            <text x="75" y="120" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="900" font-size="22" fill="white" opacity=".9">${p.dorsal}</text>
-            <!-- shorts -->
-            <rect x="45" y="140" width="60" height="35" rx="4" fill="#071549"/>
-            <!-- legs -->
-            <rect x="45" y="172" width="26" height="28" rx="4" fill="#d4a88c"/>
-            <rect x="79" y="172" width="26" height="28" rx="4" fill="#d4a88c"/>
-            <!-- socks (lime) -->
-            <rect x="45" y="188" width="26" height="12" rx="3" fill="#C9D94A"/>
-            <rect x="79" y="188" width="26" height="12" rx="3" fill="#C9D94A"/>
-            <defs>
-              <linearGradient id="kitGrad${i}" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#0d2a7a"/>
-                <stop offset="100%" stop-color="#060E2B"/>
-              </linearGradient>
-            </defs>
-          </svg>
-        </div>
-        <div class="squad-card__info">
-          <div class="squad-card__name">${p.nombre}</div>
-          <div class="squad-card__pos" style="color:${color}">${p.pos}</div>
-        </div>
-      </div>`;
-  });
-
-  // Re-observe new squad cards
-  document.querySelectorAll('.squad-card.reveal:not(.visible)').forEach(el => observer.observe(el));
-
-  // ── Form submit ──────────────────────────────────────────────
-  function handleForm(e) {
-    e.preventDefault();
-    document.getElementById('formSuccess').style.display = 'block';
-    e.target.style.display = 'none';
-  }
-</script>
+  <script src="script.js"></script>
 </body>
 </html>
